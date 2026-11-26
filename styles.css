@@ -81,13 +81,13 @@ h1, h2, h3 { font-weight: 500; }
   border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
   transition: color .2s, background-color .2s;
 }
-.icon-btn:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.icon-btn:hover { color: var(--text); background: var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); }
 .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme="dark"] .i-moon, :root:not([data-theme="dark"]) .i-sun { display: none; }
 
 /* Gentle fade-in on scroll */
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* =========================================================
    Nav — a floating rounded bar
@@ -99,11 +99,12 @@ h1, h2, h3 { font-weight: 500; }
   margin-inline: auto;
   display: flex; align-items: center; gap: 28px;
   padding: 7px 7px 7px 22px;
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line); border-radius: 999px;
 }
-.nav__brand { margin-right: auto; font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: -.01em; }
+.nav__brand { margin-right: auto; font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
 .nav__links { display: flex; gap: 28px; }
 .nav__links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--text); }
@@ -233,7 +234,6 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 900px) {
   .project, .split { grid-template-columns: 1fr; }
   .split > .label { padding-top: 0; }
-  .project__media { order: -1; }
 }
 
 @media (max-width: 720px) {
@@ -251,7 +251,7 @@ h1, h2, h3 { font-weight: 500; }
   }
   .nav.open .nav__links { display: flex; }
   .nav__links a { padding: 12px 14px; font-size: 16px; color: var(--text); border-radius: 12px; }
-  .nav__links a.is-active { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .nav__links a.is-active { background: var(--bg); background: color-mix(in srgb, var(--text) 5%, transparent); }
   .btn { height: 36px; padding: 0 14px; font-size: 14px; }
 
   .hero { padding-block: 72px 64px; }
@@ -261,8 +261,17 @@ h1, h2, h3 { font-weight: 500; }
   .footer__row { flex-direction: column; gap: 4px; }
 }
 
+@media (max-width: 380px) {
+  .nav { padding-inline: 12px; }
+  .nav__bar { padding-left: 14px; gap: 4px; }
+  .nav__brand { font-size: 15px; }
+  .nav__end { gap: 0; }
+  .icon-btn { width: 36px; height: 36px; }
+  .btn { padding: 0 12px; font-size: 13px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
