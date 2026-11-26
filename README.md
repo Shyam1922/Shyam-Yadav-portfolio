@@ -21,9 +21,9 @@ Then open http://localhost:5500
 | `assets/projects/` | Project screenshots (WebP, ~1100px wide), shown as plain rounded images |
 | `assets/icons/`    | Tech logos for the "My stack" section (devicon / simple-icons SVGs) |
 
-## Things still to fill in (search `EDIT` in index.html)
+## Editing
 
-- Your photo: replace the `about__photo` div with `<img class="about__photo" src="assets/me.jpg" alt="Shyam Yadav">`
+Your photo lives at `assets/me.webp` (800x1000, 4:5). Replace that file to change it.
 
 To change a project screenshot, drop a new image in `assets/projects/` and update the `<img>` inside that
 project's `.shot` figure. Tall full-page shots are cropped from the top to fit.

@@ -182,7 +182,7 @@ h1, h2, h3 { font-weight: 500; }
 .about__text p { margin: 0 0 1em; max-width: 36em; }
 .about__text p:last-child { margin-bottom: 0; }
 .about__photo {
-  display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5;
+  display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 4 / 5;
   border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
   object-fit: cover; color: var(--muted); font-size: 28px; letter-spacing: .04em;
 }
