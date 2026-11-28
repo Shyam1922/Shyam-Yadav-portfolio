@@ -14,12 +14,14 @@ Then open http://localhost:5500
 
 | File | What's in it |
 | --- | --- |
-| `index.html` | All the content: hero, projects, about, stats, experience, contact |
+| `index.html` | All the content: hero, projects, about, stack, experience, contact |
 | `styles.css` | Colors (top of file, `:root`), layout, animations |
 | `script.js`  | Light/dark toggle, mobile menu, gentle fade-in on scroll, active nav link |
 | `Shyam-Yadav-Resume.pdf` | Public résumé, phone number removed. Linked from the hero and Experience section |
 | `assets/projects/` | Project screenshots (WebP, ~1100px wide), shown as plain rounded images |
 | `assets/icons/`    | Tech logos for the "My stack" section (devicon / simple-icons SVGs) |
+| `assets/og-image.jpg` | Link-preview card (1200x630) shown when the site is shared on LinkedIn, WhatsApp, X... |
+| `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and home-screen icons ("SY" in the accent green) |
 
 ## Editing
 

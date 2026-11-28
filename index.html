@@ -6,10 +6,24 @@
   <title>Shyam Yadav — ML Engineer &amp; Developer</title>
   <meta name="description" content="Shyam Yadav — B.Tech IT student at MSIT building machine learning systems and full-stack products." />
   <meta name="theme-color" content="#f6f5f2" />
+  <link rel="canonical" href="https://shyam1922.github.io/Shyam-Yadav-portfolio/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <!-- Link previews (LinkedIn, WhatsApp, X, Slack...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shyam Yadav — ML Engineer &amp; Developer" />
+  <meta property="og:description" content="I build machine learning systems and the full-stack products around them. Projects: Neko, AdPilot AI, Pollution Blame Ledger, Ambedkar Digital Heritage Archive." />
+  <meta property="og:url" content="https://shyam1922.github.io/Shyam-Yadav-portfolio/" />
+  <meta property="og:image" content="https://shyam1922.github.io/Shyam-Yadav-portfolio/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Shyam Yadav, ML engineer and developer" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script>
     // Apply the saved theme before paint to avoid a flash.
     document.documentElement.classList.replace("no-js", "js");
@@ -54,12 +68,14 @@
         <li>B.Tech IT, MSIT</li>
         <li>Open to internships</li>
       </ul>
-      <p class="hero__links reveal">
-        <a class="link" href="#work">View work ↓</a>
-        <a class="link" href="mailto:raoshyam.yadav1922@gmail.com">Email me ↗</a>
-        <a class="link" href="https://github.com/Shyam1922" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="link" href="https://www.linkedin.com/in/shyam1922" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--lg" href="#work">View work</a>
+        <a class="btn btn--lg btn--ghost" href="mailto:raoshyam.yadav1922@gmail.com">Email me</a>
+        <span class="hero__social">
+          <a class="link" href="https://github.com/Shyam1922" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="link" href="https://www.linkedin.com/in/shyam1922" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </span>
+      </div>
     </section>
 
     <!-- ========== WORK ========== -->
@@ -67,17 +83,23 @@
       <div class="wrap">
         <div class="section__head">
           <h2 class="label">Selected work</h2>
-          <span class="label">04</span>
         </div>
 
         <!-- 00 · Neko -->
         <article class="project" id="neko">
-          <div class="project__text reveal">
+          <div class="project__head reveal">
             <h3 class="project__title">Neko</h3>
             <p class="project__lede">
               A chat agent that remembers your past conversations, re-checks them against the live web and tells
               you what changed, without ever inventing a past it can't prove.
             </p>
+          </div>
+          <div class="project__media reveal">
+            <figure class="shot shot--wide">
+              <a class="shot__link" href="assets/projects/neko-research.webp" target="_blank" rel="noopener"><img src="assets/projects/neko-research.webp" alt="Neko answering a question with web search, showing the time taken, searches run and sites checked" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
+            </figure>
+          </div>
+          <div class="project__body reveal">
             <ul class="notes">
               <li>Finds the right past chat 96% of the time by mixing keywords with embeddings (56% on keywords alone)</li>
               <li>Every old and new value is an exact quote checked in code: zero invented quotes in the eval set</li>
@@ -86,24 +108,27 @@
             <dl class="facts">
               <div><dt>Type</dt><dd>AI agent, full stack, solo build</dd></div>
               <div><dt>Stack</dt><dd>TypeScript, Node.js, Postgres + pgvector, Gemini, Docker</dd></div>
-              <div><dt>Links</dt><dd><a class="link" href="https://neko-qt6g.onrender.com" target="_blank" rel="noopener">Live demo ↗</a> · <a class="link" href="https://github.com/Shyam1922/Neko" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+              <div><dt>Links</dt><dd><a class="link" href="https://neko-qt6g.onrender.com" target="_blank" rel="noopener">Live demo ↗</a> · <a class="link" href="https://github.com/Shyam1922/Neko" target="_blank" rel="noopener">GitHub ↗</a>
+                <span class="facts__hint">The demo's first load can take about a minute.</span></dd></div>
             </dl>
-          </div>
-          <div class="project__media reveal">
-            <figure class="shot shot--wide">
-              <img src="assets/projects/neko-research.webp" alt="Neko answering a question with web search, showing the time taken, searches run and sites checked" loading="lazy" />
-            </figure>
           </div>
         </article>
 
         <!-- 01 · AdPilot AI -->
         <article class="project" id="adpilot">
-          <div class="project__text reveal">
+          <div class="project__head reveal">
             <h3 class="project__title">AdPilot AI</h3>
             <p class="project__lede">
               An AI marketing workspace for Indian D2C brands. It learns a brand from its website, then generates
               campaign strategies, ad concepts, MP4 video ads and social posts in English, Hinglish and Hindi.
             </p>
+          </div>
+          <div class="project__media reveal">
+            <figure class="shot shot--wide">
+              <a class="shot__link" href="assets/projects/adpilot-creatives.webp" target="_blank" rel="noopener"><img src="assets/projects/adpilot-creatives.webp" alt="AdPilot AI creatives screen: an approved demo ad with copy, claim guard, platform copy and a video ad storyboard" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
+            </figure>
+          </div>
+          <div class="project__body reveal">
             <ul class="notes">
               <li>Claim-grounded generation: every marketing claim traces to a sourced product fact, or gets flagged</li>
               <li>Feedback loop ranks creatives with confidence intervals and learns the best posting times</li>
@@ -115,21 +140,28 @@
               <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/AdPilot-AI" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
             </dl>
           </div>
-          <div class="project__media reveal">
-            <figure class="shot shot--wide">
-              <img src="assets/projects/adpilot-creatives.webp" alt="AdPilot AI creatives screen: an approved demo ad with copy, claim guard, platform copy and a video ad storyboard" loading="lazy" />
-            </figure>
-          </div>
         </article>
 
         <!-- 02 · Pollution Blame Ledger -->
         <article class="project" id="pollution-ledger">
-          <div class="project__text reveal">
+          <div class="project__head reveal">
             <h3 class="project__title">Pollution Blame Ledger</h3>
             <p class="project__lede">
               A hierarchical Bayesian model that attributes Delhi's PM2.5 pollution to traffic, crop burning, dust,
               industry and background, with 90% credible intervals and per-source health burden.
             </p>
+          </div>
+          <div class="project__media reveal">
+            <div class="shots">
+              <figure class="shot shot--desktop">
+                <a class="shot__link" href="assets/projects/pollution-analysis.webp" target="_blank" rel="noopener"><img src="assets/projects/pollution-analysis.webp" alt="Pollution Blame Ledger analysis view: five pollution sources with share estimates, likely ranges and trust labels" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
+              </figure>
+              <figure class="shot shot--phone">
+                <a class="shot__link" href="assets/projects/pollution-mobile.webp" target="_blank" rel="noopener"><img src="assets/projects/pollution-mobile.webp" alt="Pollution Blame Ledger on a phone" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
+              </figure>
+            </div>
+          </div>
+          <div class="project__body reveal">
             <ul class="notes">
               <li>NUTS sampling in NumPyro over hourly data from 6 CPCB stations, NASA FIRMS fires and meteorology</li>
               <li>Tracer-based features to separate overlapping sources</li>
@@ -141,26 +173,23 @@
               <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/Pollution-blame-ledger" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
             </dl>
           </div>
-          <div class="project__media reveal">
-            <div class="shots">
-              <figure class="shot shot--desktop">
-                <img src="assets/projects/pollution-analysis.webp" alt="Pollution Blame Ledger analysis view: five pollution sources with share estimates, likely ranges and trust labels" loading="lazy" />
-              </figure>
-              <figure class="shot shot--phone">
-                <img src="assets/projects/pollution-mobile.webp" alt="Pollution Blame Ledger on a phone" loading="lazy" />
-              </figure>
-            </div>
-          </div>
         </article>
 
         <!-- 03 · Ambedkar Digital Heritage Archive -->
         <article class="project" id="ambedkar-archive">
-          <div class="project__text reveal">
+          <div class="project__head reveal">
             <h3 class="project__title">Ambedkar Digital Heritage Archive</h3>
             <p class="project__lede">
               A digital archive of Dr. B. R. Ambedkar's writings and speeches, with a page-by-page reader, search,
               an interactive timeline and an admin portal.
             </p>
+          </div>
+          <div class="project__media reveal">
+            <figure class="shot shot--wide">
+              <a class="shot__link" href="assets/projects/ambedkar-reader.webp" target="_blank" rel="noopener"><img src="assets/projects/ambedkar-reader.webp" alt="Ambedkar Digital Heritage Archive reader: a scanned page of Annihilation of Caste beside its verified transcription" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
+            </figure>
+          </div>
+          <div class="project__body reveal">
             <ul class="notes">
               <li>PDF ingestion pipeline with Tesseract OCR fallback for scanned pages</li>
               <li>Cited question answering that returns grounded excerpts with document and page references</li>
@@ -171,11 +200,6 @@
               <div><dt>Stack</dt><dd>FastAPI, React, Tesseract OCR, JWT</dd></div>
               <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/ambedkar-digital-heritage" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
             </dl>
-          </div>
-          <div class="project__media reveal">
-            <figure class="shot shot--wide">
-              <img src="assets/projects/ambedkar-reader.webp" alt="Ambedkar Digital Heritage Archive reader: a scanned page of Annihilation of Caste beside its verified transcription" loading="lazy" />
-            </figure>
           </div>
         </article>
       </div>
