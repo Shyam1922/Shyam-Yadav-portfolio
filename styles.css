@@ -140,6 +140,20 @@ h1, h2, h3 { font-weight: 500; }
   letter-spacing: -.035em; text-wrap: balance;
 }
 .hero__line { display: block; }
+
+/* Space-warp dot field behind the intro (drawn by script.js) */
+.hero-shell { position: relative; isolation: isolate; overflow: hidden; }
+.hero__bg {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 48%, #000 25%, transparent 78%);
+          mask-image: radial-gradient(ellipse 70% 65% at 50% 48%, #000 25%, transparent 78%);
+}
+.hero__bg canvas { display: block; width: 100%; height: 100%; }
+/* soft halo in the page colour: dots stay behind the words without touching the letters */
+.hero__title, .hero__sub, .hero__meta, .hero__social {
+  text-shadow: 0 0 2px var(--bg), 0 0 3px var(--bg), 0 0 5px var(--bg), 0 0 5px var(--bg), 0 0 8px var(--bg), 0 0 8px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg), 0 0 26px var(--bg);
+  transition: text-shadow .3s;
+}
 .hero__sub {
   max-width: 32em; margin: 22px 0 0;
   font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; color: var(--muted); text-wrap: pretty;
@@ -157,7 +171,7 @@ h1, h2, h3 { font-weight: 500; }
    Sections
    ========================================================= */
 .section { padding-block: clamp(72px, 9vw, 120px); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-.hero, .project { scroll-margin-top: 80px; }
+.hero-shell, .project { scroll-margin-top: 80px; }
 .section__head { display: flex; justify-content: space-between; margin-bottom: 8px; }
 
 /* Label on the left, content on the right */
