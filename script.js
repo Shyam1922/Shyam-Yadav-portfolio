@@ -51,6 +51,11 @@
 
   /* ---------- Gentle fade-in on scroll ---------- */
   const reveals = document.querySelectorAll('.reveal');
+  // items that share a parent arrive one after another
+  reveals.forEach((el) => {
+    const i = [...el.parentElement.children].filter((c) => c.classList.contains('reveal')).indexOf(el);
+    if (i > 0) el.style.setProperty('--rd', (i * 0.12).toFixed(2) + 's');
+  });
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
