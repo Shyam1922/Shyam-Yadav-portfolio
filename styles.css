@@ -161,22 +161,27 @@ h1, h2, h3 { font-weight: 500; }
 }
 .hero__line { display: block; }
 
-/* Hero highlight: a faint dot grid; green dots light up around the cursor */
+/* Hero background: thin green beams fall and burst when they hit the floor */
 .hero-shell { position: relative; isolation: isolate; overflow: hidden; }
-.hero__bg {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
-          mask-image: linear-gradient(to bottom, #000 75%, transparent);
+.hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.beams { position: absolute; inset: 0; }
+.beam {
+  position: absolute; top: 0; width: 1px; border-radius: 1px; opacity: 0;
+  background: linear-gradient(to bottom, transparent, var(--hl-from) 60%, var(--hl-to));
 }
-.hero__dots, .hero__spot { position: absolute; inset: 0; background-size: 16px 16px; background-position: center; }
-.hero__dots { background-image: radial-gradient(color-mix(in srgb, var(--text) 16%, transparent) 1px, transparent 1.4px); }
-.hero__spot {
-  background-image: radial-gradient(var(--accent) 1.2px, transparent 1.6px);
-  opacity: 0; transition: opacity .3s;
-  -webkit-mask-image: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
-          mask-image: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+.hero__floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
 }
-.hero-shell.is-lit .hero__spot { opacity: 1; }
+.burst { position: absolute; bottom: 0; width: 0; height: 0; }
+.burst__glow {
+  position: absolute; bottom: 0; left: -40px; width: 80px; height: 2px; border-radius: 2px;
+  background: linear-gradient(to right, transparent, var(--hl-to), transparent); filter: blur(1px);
+}
+.burst__p {
+  position: absolute; bottom: 0; left: -1.5px; width: 3px; height: 3px; border-radius: 50%;
+  background: linear-gradient(var(--hl-from), var(--hl-to));
+}
 
 /* Highlight on the name: a green box sweeps in behind it after the line appears */
 .hl {

@@ -38,15 +38,75 @@
     dock.addEventListener('mouseleave', () => items.forEach((it) => it.style.removeProperty('--size')));
   }
 
-  /* ---------- Hero highlight: brighter dots follow the cursor ---------- */
-  if (fine) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      hero.classList.add('is-lit');
+  /* ---------- Hero background: beams fall and burst on the floor ---------- */
+  const beamBox = document.getElementById('beams');
+  if (beamBox && !still && beamBox.animate) {
+    // x = position across the screen, h = beam length (px), dur/delay in seconds
+    const beams = [
+      { x: 4, h: 56, dur: 7, delay: 2 }, { x: 12, h: 80, dur: 6, delay: 4 },
+      { x: 22, h: 48, dur: 9, delay: 0 }, { x: 33, h: 64, dur: 8, delay: 6, wide: 1 },
+      { x: 46, h: 72, dur: 7, delay: 3, wide: 1 }, { x: 58, h: 56, dur: 10, delay: 1 },
+      { x: 69, h: 88, dur: 7, delay: 5, wide: 1 }, { x: 80, h: 48, dur: 8, delay: 2 },
+      { x: 90, h: 64, dur: 6, delay: 7 }, { x: 97, h: 56, dur: 9, delay: 4, wide: 1 },
+    ];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let running = true;
+
+    const burst = (x) => {
+      const b = document.createElement('div');
+      b.className = 'burst';
+      b.style.left = x + '%';
+      const glow = document.createElement('span');
+      glow.className = 'burst__glow';
+      b.appendChild(glow);
+      glow.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: 1200, easing: 'ease-out' });
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst__p';
+        b.appendChild(p);
+        p.animate([
+          { transform: 'translate(0, 0)', opacity: 1 },
+          { transform: `translate(${rand(-40, 40)}px, ${rand(-70, -15)}px)`, opacity: 0 },
+        ], { duration: rand(500, 1300), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      }
+      beamBox.appendChild(b);
+      setTimeout(() => b.remove(), 1500);
+    };
+
+    const run = (cfg, el, wait) => {
+      cfg.active = true;
+      const fall = beamBox.clientHeight + cfg.h;
+      const a = el.animate([
+        { transform: `translateY(${-cfg.h}px)`, opacity: 1 },
+        { transform: `translateY(${fall - cfg.h * 2}px)`, opacity: 1 },
+      ], { duration: cfg.dur * 1000, delay: wait * 1000, easing: 'linear' });
+      a.onfinish = () => {
+        burst(cfg.x);
+        cfg.active = false;
+        if (running) run(cfg, el, rand(.5, 3));
+      };
+    };
+
+    beams.forEach((cfg) => {
+      const el = document.createElement('div');
+      el.className = 'beam';
+      el.style.left = cfg.x + '%';
+      el.style.height = cfg.h + 'px';
+      beamBox.appendChild(el);
+      cfg.el = el;
+      if (cfg.wide || window.innerWidth > 720) run(cfg, el, cfg.delay);
     });
-    hero.addEventListener('pointerleave', () => hero.classList.remove('is-lit'));
+
+    // stop starting new falls while the intro is off screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        running = entry.isIntersecting;
+        if (!running) return;
+        beams.forEach((cfg) => {
+          if (!cfg.active && (cfg.wide || window.innerWidth > 720)) run(cfg, cfg.el, rand(0, 2));
+        });
+      }).observe(hero);
+    }
   }
 
   /* ---------- Gentle fade-in on scroll ---------- */
