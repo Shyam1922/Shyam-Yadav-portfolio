@@ -32,7 +32,7 @@ project's `.shot` figure. Tall full-page shots are cropped from the top to fit.
 To add a tool to the stack, copy an `<li>` in the Stack rows (inside `#about`) and put its SVG in `assets/icons/`.
 
 Colors live at the top of `styles.css`: `:root` for light, `:root[data-theme="dark"]` for dark.
-Change `--accent` there to recolor the Résumé button, email link and highlights. The font is Manrope.
+Change `--accent` there to recolor the Résumé button, email link and highlights. The font is Montserrat.
 
 ## Deploy (free)
 

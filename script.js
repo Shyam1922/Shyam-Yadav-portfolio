@@ -32,6 +32,16 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
 
+  /* ---------- Hide the nav on the intro screen, show it after scrolling ---------- */
+  const hero = document.getElementById('top');
+  const syncNav = () => {
+    const onIntro = window.scrollY < hero.offsetHeight * 0.5;
+    nav.classList.toggle('is-hidden', onIntro && !nav.classList.contains('open'));
+  };
+  syncNav();
+  window.addEventListener('scroll', syncNav, { passive: true });
+  window.addEventListener('resize', syncNav);
+
   /* ---------- Gentle fade-in on scroll ---------- */
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

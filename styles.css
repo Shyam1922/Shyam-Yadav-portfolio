@@ -14,7 +14,7 @@
   --gutter: clamp(20px, 4vw, 40px);
   --radius: 12px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -93,10 +93,19 @@ h1, h2, h3 { font-weight: 500; }
 .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Hero intro: each line rises out of a soft blur, one after another */
+.js .intro { opacity: 0; filter: blur(10px); transform: translateY(14px); animation: intro .9s var(--ease) var(--d, 0s) forwards; }
+@keyframes intro { to { opacity: 1; filter: blur(0); transform: none; } }
+
 /* =========================================================
    Nav — a floating rounded bar
    ========================================================= */
-.nav { position: sticky; top: 14px; z-index: 50; padding-inline: var(--gutter); }
+.nav {
+  position: fixed; top: 14px; left: 0; right: 0; z-index: 50; padding-inline: var(--gutter);
+  transition: transform .5s var(--ease), opacity .4s var(--ease);
+}
+/* Hidden while the intro screen is showing; slides in once you scroll */
+.nav.is-hidden:not(:focus-within) { transform: translateY(-130%); opacity: 0; pointer-events: none; }
 .nav__bar {
   position: relative;
   max-width: calc(var(--max) - 2 * var(--gutter));
@@ -119,21 +128,30 @@ h1, h2, h3 { font-weight: 500; }
 /* =========================================================
    Hero
    ========================================================= */
-.hero { padding-block: clamp(96px, 15vw, 180px) clamp(72px, 10vw, 128px); }
-.hero__title {
-  margin: 0; max-width: 21em;
-  font: 400 clamp(30px, 4.4vw, 54px)/1.18 var(--font);
-  letter-spacing: -.025em;
+.hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  /* fill the first screen (below the nav) so only the intro shows on arrival */
+  min-height: 100vh; min-height: 100svh;
+  padding-block: 48px;
 }
-.hero__title span { color: var(--muted); }
+.hero__title {
+  margin: 0;
+  font: 500 clamp(32px, 5vw, 60px)/1.12 var(--font);
+  letter-spacing: -.035em; text-wrap: balance;
+}
+.hero__line { display: block; }
+.hero__sub {
+  max-width: 32em; margin: 22px 0 0;
+  font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; color: var(--muted); text-wrap: pretty;
+}
 .hero__meta {
-  display: flex; flex-wrap: wrap; gap: 6px 28px;
-  margin: 44px 0 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px;
+  margin: 32px 0 0; padding: 0; list-style: none;
   font-size: 15px; color: var(--muted);
 }
 .hero__links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 20px 0 0; font-size: 15px; }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 0; }
-.hero__social { display: flex; gap: 0 22px; margin-left: 12px; font-size: 15px; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 28px 0 0; }
+.hero__social { display: flex; justify-content: center; gap: 0 22px; margin-left: 12px; font-size: 15px; }
 
 /* =========================================================
    Sections
@@ -280,8 +298,8 @@ h1, h2, h3 { font-weight: 500; }
   .nav__links a.is-active { background: var(--bg); background: color-mix(in srgb, var(--text) 5%, transparent); }
   .nav .btn { height: 36px; padding: 0 14px; font-size: 14px; }
 
-  .hero { padding-block: 48px 56px; }
-  .hero__meta { margin-top: 28px; }
+  .hero { padding-block: 32px; }
+  .hero__meta { margin-top: 24px; }
   .hero__actions { margin-top: 24px; }
   .hero__social { flex-basis: 100%; margin: 8px 0 0; }
   .about { grid-template-columns: 1fr; }
@@ -303,4 +321,5 @@ h1, h2, h3 { font-weight: 500; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js .intro { animation: none; opacity: 1; filter: none; transform: none; }
 }
