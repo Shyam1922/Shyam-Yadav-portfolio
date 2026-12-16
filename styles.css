@@ -358,10 +358,69 @@ h1, h2, h3 { font-weight: 500; }
 
 @media (hover: none) { .dock__label { display: none; } }
 
+/* Résumé pop-up: view the PDF in place, open it or download it */
+html:has(.cv[open]) { overflow: hidden; }
+.cv {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; color: var(--text);
+}
+.cv::backdrop { background: color-mix(in srgb, #000 45%, transparent); backdrop-filter: blur(4px); }
+.cv[open] .cv__panel { animation: cv-in .35s var(--ease); }
+.cv[open]::backdrop { animation: cv-fade .35s ease; }
+@keyframes cv-fade { from { opacity: 0; } }
+.cv__panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(860px, calc(100% - 32px)); height: min(94svh, 1100px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 24px 80px -20px rgba(0,0,0,.35);
+}
+@keyframes cv-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(.98); } }
+.cv__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line);
+}
+.cv__title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.cv__actions { display: flex; align-items: center; gap: 8px; }
+.cv__btn { height: 36px; padding: 0 14px; font-size: 14px; }
+.cv__close {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+}
+.cv__close:hover { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
+.cv__close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cv__view { flex: 1; min-height: 0; overflow: auto; background: color-mix(in srgb, var(--text) 6%, var(--bg)); }
+.cv__view { padding: 20px; }
+.cv__page {
+  position: relative; margin: 0 auto 16px; background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px -12px rgba(0,0,0,.2);
+}
+.cv__page canvas { display: block; width: 100%; height: 100%; }
+.cv__link { position: absolute; z-index: 2; border-radius: 2px; }
+.cv__link:hover, .cv__link:focus-visible { background: color-mix(in srgb, #2fa274 18%, transparent); outline: none; }
+.cv__status { margin: 40px auto; text-align: center; color: var(--muted); font-size: 15px; }
+/* PDF.js text layer: invisible text over the page, for selecting and copying */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 1; }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer span.markedContent { top: 0; height: 0; }
+.textLayer ::selection { background: color-mix(in srgb, #2fa274 30%, transparent); }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; user-select: none; }
+@media (max-width: 720px) {
+  .cv__panel { width: calc(100% - 16px); height: calc(100svh - 16px); border-radius: 14px; }
+  .cv__bar { padding: 10px 10px 10px 16px; gap: 8px; }
+  .cv__actions { gap: 6px; }
+  .cv__btn { padding: 0 12px; }
+  .cv__view { padding: 10px; }
+  .cv__page { margin-bottom: 10px; }
+}
+@media (max-width: 380px) { .cv__title { display: none; } .cv__bar { justify-content: flex-end; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .js .reveal, .js .project__media.reveal { opacity: 1; transform: none; filter: none; }
   .js .intro { animation: none; opacity: 1; filter: none; transform: none; }
   .js .hl { animation: none; background-size: 100% 100%; color: var(--hl-ink); }
+  .cv[open] .cv__panel, .cv[open]::backdrop { animation: none; }
 }

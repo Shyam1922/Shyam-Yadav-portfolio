@@ -109,6 +109,99 @@
     }
   }
 
+  /* ---------- Résumé pop-up: drawn with PDF.js so it looks the same on every device ---------- */
+  const cv = document.getElementById('cv');
+  if (cv && typeof cv.showModal === 'function') {
+    const view = document.getElementById('cvView');
+    const pdf = 'Shyam-Yadav-Resume.pdf?v=4';
+    const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+    let ready = null, lastW = 0, job = 0;
+
+    // PDF.js is only downloaded the first time someone opens the résumé
+    const load = async () => {
+      const lib = await import(PDFJS + 'pdf.min.mjs');
+      lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+      return { lib, doc: await lib.getDocument(pdf).promise };
+    };
+
+    const status = (html) => {
+      const p = document.createElement('p');
+      p.className = 'cv__status';
+      p.innerHTML = html;
+      view.replaceChildren(p);
+    };
+
+    const render = async () => {
+      const w = Math.min(view.clientWidth - 2 * parseFloat(getComputedStyle(view).paddingLeft), 820);
+      if (w <= 0 || Math.abs(w - lastW) < 2) return;
+      lastW = w;
+      const mine = ++job;
+      try {
+        if (!ready) { status('Loading résumé…'); ready = load(); }
+        const { lib, doc } = await ready;
+        const out = document.createDocumentFragment();
+        for (let n = 1; n <= doc.numPages; n++) {
+          const page = await doc.getPage(n);
+          const scale = w / page.getViewport({ scale: 1 }).width;
+          const vp = page.getViewport({ scale });
+          // extra detail on small screens so the page stays sharp when pinch-zoomed
+          const dpr = Math.min((window.devicePixelRatio || 1) * (w < 600 ? 2 : 1), 4);
+
+          const box = document.createElement('div');
+          box.className = 'cv__page';
+          box.style.width = vp.width + 'px';
+          box.style.height = vp.height + 'px';
+          box.style.setProperty('--scale-factor', scale);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.floor(vp.width * dpr);
+          canvas.height = Math.floor(vp.height * dpr);
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp, transform: [dpr, 0, 0, dpr, 0, 0] }).promise;
+
+          // invisible text on top, so it can be selected and copied
+          const text = document.createElement('div');
+          text.className = 'textLayer';
+          await new lib.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport: vp }).render();
+
+          box.append(canvas, text);
+          // clickable links (GitHub, live demos, email)
+          for (const a of await page.getAnnotations()) {
+            if (a.subtype !== 'Link' || !a.url) continue;
+            const [x1, y1, x2, y2] = lib.Util.normalizeRect(vp.convertToViewportRectangle(a.rect));
+            const link = document.createElement('a');
+            link.className = 'cv__link';
+            link.href = a.url;
+            if (!a.url.startsWith('mailto:')) { link.target = '_blank'; link.rel = 'noopener'; }
+            link.setAttribute('aria-label', a.url.replace(/^(https?:\/\/|mailto:)/, ''));
+            Object.assign(link.style, { left: x1 + 'px', top: y1 + 'px', width: (x2 - x1) + 'px', height: (y2 - y1) + 'px' });
+            box.appendChild(link);
+          }
+          out.appendChild(box);
+        }
+        if (mine === job) view.replaceChildren(out);
+      } catch (err) {
+        ready = null; lastW = 0;
+        status('The résumé couldn’t be shown here. <a class="link" href="' + pdf + '" target="_blank" rel="noopener">Open the PDF ↗</a>');
+      }
+    };
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      if (!cv.open) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 200);
+    });
+
+    document.querySelectorAll('a[data-resume]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // let "open in new tab" work
+      e.preventDefault();
+      cv.showModal();
+      render();
+    }));
+    document.getElementById('cvClose').addEventListener('click', () => cv.close());
+    cv.addEventListener('click', (e) => { if (e.target === cv) cv.close(); });
+  }
+
   /* ---------- Gentle fade-in on scroll ---------- */
   const reveals = document.querySelectorAll('.reveal');
   // items that share a parent arrive one after another
