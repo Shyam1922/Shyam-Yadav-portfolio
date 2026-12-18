@@ -49,6 +49,15 @@
 html { cursor: var(--cur), default; }
 a, button, summary { cursor: var(--cur-link), pointer; }
 
+/* Own scrollbar: over the built-in one, browsers always show the system arrow */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  border: 4px solid transparent; border-radius: 99px; background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--accent) 45%, var(--bg));
+}
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
+
 /* =========================================================
    Base
    ========================================================= */
