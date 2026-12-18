@@ -13,9 +13,27 @@
     if (themeColor) themeColor.content = theme === 'dark' ? '#151514' : '#f6f5f2';
   };
   applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  let themeChange = null;
   themeBtn.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
+    const r = themeBtn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (document.startViewTransition && !still) {
+      // the new theme spreads out from the button in a circle
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.classList.add('theme-switching');
+      const change = document.startViewTransition(() => applyTheme(next));
+      const mine = themeChange = change;
+      change.finished.finally(() => { if (mine === themeChange) root.classList.remove('theme-switching'); });
+      change.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 700, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {}); // skipped (e.g. hidden tab): the theme still changes
+    } else {
+      applyTheme(next);
+    }
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 

@@ -87,7 +87,20 @@ h1, h2, h3 { font-weight: 500; }
 .btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
 .btn--ghost:hover { opacity: 1; border-color: var(--text); }
 
-:root[data-theme="dark"] .i-moon, :root:not([data-theme="dark"]) .i-sun { display: none; }
+/* Theme button: one icon that morphs between a moon (light) and a sun (dark) */
+.theme-icon { overflow: visible; }
+.theme-icon__core { fill: currentColor; stroke: none; }
+.theme-icon__core, .theme-icon__cut, .theme-icon__rays { transform-origin: 12px 12px; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; }
+.theme-icon__rays { transform: rotate(-90deg) scale(.3); opacity: 0; }
+:root[data-theme="dark"] .theme-icon__core { transform: scale(.5); }
+:root[data-theme="dark"] .theme-icon__cut { transform: translate(14px, -14px); }
+:root[data-theme="dark"] .theme-icon__rays { transform: none; opacity: 1; }
+
+/* The new theme spreads out from the button in a circle (script.js animates it) */
+/* colours switch at once inside the circle; only the icon keeps its own animation */
+.theme-switching body, .theme-switching body *:not(.theme-icon *), .theme-switching body *::before, .theme-switching body *::after { transition: none !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* Gentle fade-in on scroll */
 .js .reveal {
