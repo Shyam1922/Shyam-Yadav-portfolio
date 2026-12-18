@@ -220,6 +220,89 @@
     cv.addEventListener('click', (e) => { if (e.target === cv) cv.close(); });
   }
 
+  /* ---------- Own scrollbar, so the arrow pointer stays the same over it (mouse only) ---------- */
+  const addBar = (scroller, host, content) => {
+    const bar = document.createElement('div');
+    const thumb = document.createElement('div');
+    bar.className = 'bar';
+    bar.setAttribute('aria-hidden', 'true');
+    thumb.className = 'bar__thumb';
+    bar.appendChild(thumb);
+    host.appendChild(bar);
+    scroller.classList.add('has-bar');
+
+    let size = 0, grab = 0;
+    const room = () => scroller.scrollHeight - scroller.clientHeight; // how far the content can scroll
+    const draw = () => {
+      const seen = scroller.clientHeight;
+      bar.hidden = room() < 2;
+      if (bar.hidden) return;
+      if (scroller !== root) { bar.style.top = scroller.offsetTop + 'px'; bar.style.height = seen + 'px'; }
+      size = Math.max(40, seen * seen / scroller.scrollHeight);
+      thumb.style.height = size + 'px';
+      thumb.style.transform = `translateY(${scroller.scrollTop / room() * (seen - size)}px)`;
+    };
+    const dragTo = (y) => scroller.scrollTo({
+      top: (y - bar.getBoundingClientRect().top - grab) / (scroller.clientHeight - size) * room(),
+      behavior: 'instant',
+    });
+
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault(); // don't select text while dragging
+      const t = thumb.getBoundingClientRect();
+      const onThumb = e.clientY >= t.top && e.clientY <= t.bottom;
+      grab = onThumb ? e.clientY - t.top : size / 2; // a click on the track jumps there
+      bar.setPointerCapture(e.pointerId);
+      bar.classList.add('is-dragging');
+      if (!onThumb) dragTo(e.clientY);
+    });
+    bar.addEventListener('pointermove', (e) => { if (bar.classList.contains('is-dragging')) dragTo(e.clientY); });
+    bar.addEventListener('lostpointercapture', () => bar.classList.remove('is-dragging'));
+    (scroller === root ? window : scroller).addEventListener('scroll', draw, { passive: true });
+    window.addEventListener('resize', draw);
+    const sizes = new ResizeObserver(draw);
+    sizes.observe(scroller);
+    if (content) sizes.observe(content);
+    else new MutationObserver(draw).observe(scroller, { childList: true });
+    draw();
+  };
+  if (fine && 'ResizeObserver' in window) {
+    addBar(root, document.body, document.body);
+    if (cv) addBar(document.getElementById('cvView'), cv.querySelector('.cv__panel'));
+  }
+
+  /* ---------- Keep the green arrow right up to the window edge (see .at-edge in styles.css) ---------- */
+  if (fine) {
+    const arrow = document.createElement('div');
+    arrow.className = 'edge-cur';
+    arrow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(arrow);
+    let x = -1, y = -1;
+    const update = () => {
+      // the pointer image reaches 25px right of and below its tip, and 7px left of and above it
+      const near = x >= 0 && (x > window.innerWidth - 30 || y > window.innerHeight - 30 || x < 10 || y < 10);
+      const el = near && document.elementFromPoint(x, y);
+      const on = !!el && !el.closest('.textLayer span'); // résumé text keeps its text cursor
+      root.classList.toggle('at-edge', on);
+      if (!on) return;
+      // an open pop-up covers everything else, so the arrow has to be inside it
+      const home = document.querySelector('dialog[open]') || document.body;
+      if (arrow.parentNode !== home) home.appendChild(arrow);
+      const zoom = !!el.closest('.shot__link');
+      arrow.classList.toggle('is-zoom', zoom);
+      arrow.classList.toggle('is-link', !zoom && !!el.closest('a, button, summary'));
+      arrow.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      x = e.clientX; y = e.clientY;
+      update();
+    }, { passive: true });
+    window.addEventListener('scroll', update, { passive: true }); // what's under a resting mouse can change
+    root.addEventListener('mouseleave', () => { x = -1; update(); });
+  }
+
   /* ---------- Gentle fade-in on scroll ---------- */
   const reveals = document.querySelectorAll('.reveal');
   // items that share a parent arrive one after another
