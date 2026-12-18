@@ -417,7 +417,8 @@ html:has(.cv[open]) { overflow: hidden; }
 .cv__close:hover { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
 .cv__close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .cv__view { flex: 1; min-height: 0; overflow: auto; background: color-mix(in srgb, var(--text) 6%, var(--bg)); }
-.cv__view { padding: 20px; }
+/* keep room for the scrollbar, so the page is measured at its final width */
+.cv__view { padding: 20px; scrollbar-gutter: stable; }
 .cv__page {
   position: relative; margin: 0 auto 16px; background: #fff;
   box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px -12px rgba(0,0,0,.2);
