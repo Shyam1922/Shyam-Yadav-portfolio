@@ -37,24 +37,57 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  /* ---------- Dock: icons grow as the cursor gets close (mouse only) ---------- */
+  /* ---------- Dock: icons grow as the cursor gets close, one marker slides to the current section ---------- */
   const hero = document.getElementById('top');
   const dock = document.getElementById('dock');
   const items = [...dock.querySelectorAll('.dock__item')];
+  const here = document.getElementById('dockHere');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (fine && !still) {
-    const BASE = 42, MAX = 66, RANGE = 140;
-    dock.addEventListener('mousemove', (e) => {
-      items.forEach((it) => {
-        const r = it.getBoundingClientRect();
-        const d = Math.abs(e.clientX - (r.left + r.width / 2));
-        const t = Math.max(0, 1 - d / RANGE);
-        it.style.setProperty('--size', (BASE + (MAX - BASE) * Math.sin(t * Math.PI / 2)).toFixed(1) + 'px');
-      });
-    });
-    dock.addEventListener('mouseleave', () => items.forEach((it) => it.style.removeProperty('--size')));
-  }
+  let current = null;   // the dock item of the section you're in
+  const moveDock = (() => {
+    const GROW = 16, RANGE = 120;
+    let mouse = null, raf = 0, last = 0, base = 40, sizes = null, mark = null;
+    const step = (now) => {
+      const dt = Math.min(now - last, 40); last = now;
+      const near = (rate) => (still ? 1 : 1 - Math.exp(-dt / rate));   // same speed at any refresh rate
+      let busy = false;
+      if (sizes) {
+        // measure where each icon rests, not where it has been pushed to, so nothing jitters
+        const mid = (items.length - 1) / 2;
+        const box = dock.getBoundingClientRect();
+        const spread = box.width / items.length;
+        items.forEach((it, i) => {
+          const x = box.left + box.width / 2 + (i - mid) * spread;
+          const t = mouse === null ? 0 : Math.max(0, 1 - Math.abs(mouse - x) / RANGE);
+          const goal = base + GROW * Math.sin(t * Math.PI / 2) ** 2;
+          sizes[i] += (goal - sizes[i]) * near(70);
+          if (Math.abs(goal - sizes[i]) > .1) busy = true; else sizes[i] = goal;
+          if (sizes[i] === base) it.style.removeProperty('--size'); else it.style.setProperty('--size', sizes[i].toFixed(2) + 'px');
+        });
+      }
+      if (current) {
+        const goal = { x: current.offsetLeft, w: current.offsetWidth };
+        if (!mark) mark = { ...goal };
+        mark.x += (goal.x - mark.x) * near(90);
+        mark.w += (goal.w - mark.w) * near(60);
+        if (Math.abs(goal.x - mark.x) > .1 || Math.abs(goal.w - mark.w) > .1) busy = true; else mark = { ...goal };
+        here.style.transform = `translateX(${mark.x}px)`;
+        here.style.width = here.style.height = mark.w + 'px';
+        here.classList.add('is-on');
+      }
+      raf = busy ? requestAnimationFrame(step) : 0;
+    };
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    if (fine && !still) {
+      base = parseFloat(getComputedStyle(dock).getPropertyValue('--s'));
+      sizes = items.map(() => base);
+      dock.addEventListener('mousemove', (e) => { mouse = e.clientX; wake(); });
+      dock.addEventListener('mouseleave', () => { mouse = null; wake(); });
+    }
+    window.addEventListener('resize', wake);
+    return wake;
+  })();
 
   /* ---------- Hero background: beams fall and burst on the floor ---------- */
   const beamBox = document.getElementById('beams');
@@ -220,6 +253,76 @@
     cv.addEventListener('click', (e) => { if (e.target === cv) cv.close(); });
   }
 
+  /* ---------- Screenshots open on the page: the picture grows out of its place and goes back to it ---------- */
+  const viewer = document.getElementById('viewer');
+  const roomy = window.matchMedia('(min-width: 861px)');   // on phones the file itself opens, so it can be pinch-zoomed
+  if (viewer && typeof viewer.showModal === 'function') {
+    const stage = document.getElementById('viewerScroll');
+    let thumb = null, moving = null, closing = false;
+
+    const change = async (name, prepare, update, tidy) => {
+      if (document.startViewTransition && !still) {
+        root.classList.add(name);
+        prepare();
+        moving = document.startViewTransition(update);
+        moving.ready.catch(() => {});   // skipped when closed early
+        try { await moving.finished; } catch (e) {}
+        moving = null;
+        root.classList.remove(name);
+      } else {
+        update();
+      }
+      tidy();
+    };
+
+    const show = (link) => {
+      if (moving) return;
+      thumb = link.querySelector('img');
+      const big = new Image();
+      big.className = 'viewer__img';
+      big.decoding = 'sync';   // ready for the first frame of the animation
+      big.alt = thumb.alt;
+      big.width = thumb.naturalWidth; big.height = thumb.naturalHeight;
+      big.src = thumb.currentSrc || thumb.src;
+      change('viewer-opening',
+        () => { thumb.style.viewTransitionName = 'shot'; },
+        () => {
+          thumb.style.viewTransitionName = '';
+          big.style.viewTransitionName = 'shot';
+          stage.replaceChildren(big);
+          viewer.showModal();
+          stage.scrollTop = 0;
+        },
+        () => { big.style.viewTransitionName = ''; });
+    };
+    const hide = async () => {
+      if (closing) return;
+      closing = true;
+      if (moving) {   // closed while still opening: finish that at once, then go back
+        moving.skipTransition();
+        await moving.finished.catch(() => {});
+        await null;
+      }
+      const big = stage.firstElementChild;
+      if (big) await change('viewer-closing',
+        () => { big.style.viewTransitionName = 'shot'; },
+        () => { big.style.viewTransitionName = ''; thumb.style.viewTransitionName = 'shot'; viewer.close(); },
+        () => { thumb.style.viewTransitionName = ''; stage.replaceChildren(); });
+      closing = false;
+    };
+
+    document.querySelectorAll('.shot__link').forEach((a) => a.addEventListener('click', (e) => {
+      const img = a.querySelector('img');
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !roomy.matches || !img.naturalWidth) return;
+      e.preventDefault();
+      show(a);
+    }));
+    viewer.addEventListener('click', hide);
+    viewer.addEventListener('cancel', (e) => { e.preventDefault(); hide(); });   // Esc
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && moving && !viewer.open) hide(); });   // Esc before it's fully up
+    viewer.addEventListener('close', () => { if (!closing) stage.replaceChildren(); });
+  }
+
   /* ---------- Own scrollbar, so the arrow pointer stays the same over it (mouse only) ---------- */
   const addBar = (scroller, host, content) => {
     const bar = document.createElement('div');
@@ -270,6 +373,7 @@
   if (fine && 'ResizeObserver' in window) {
     addBar(root, document.body, document.body);
     if (cv) addBar(document.getElementById('cvView'), cv.querySelector('.cv__panel'));
+    if (viewer) addBar(document.getElementById('viewerScroll'), viewer);
   }
 
   /* ---------- Keep the green arrow right up to the window edge (see .at-edge in styles.css) ---------- */
@@ -291,7 +395,7 @@
       if (arrow.parentNode !== home) home.appendChild(arrow);
       const zoom = !!el.closest('.shot__link');
       arrow.classList.toggle('is-zoom', zoom);
-      arrow.classList.toggle('is-link', !zoom && !!el.closest('a, button, summary'));
+      arrow.classList.toggle('is-link', !zoom && !!el.closest('a, button, summary, .viewer'));
       arrow.style.transform = `translate(${x}px, ${y}px)`;
     };
     window.addEventListener('pointermove', (e) => {
@@ -303,24 +407,23 @@
     root.addEventListener('mouseleave', () => { x = -1; update(); });
   }
 
-  /* ---------- Gentle fade-in on scroll ---------- */
-  const reveals = document.querySelectorAll('.reveal');
-  // items that share a parent arrive one after another
-  reveals.forEach((el) => {
-    const i = [...el.parentElement.children].filter((c) => c.classList.contains('reveal')).indexOf(el);
-    if (i > 0) el.style.setProperty('--rd', (i * 0.12).toFixed(2) + 's');
+  /* ---------- Titles rise from behind a line, and tool logos pop in, the first time you reach them ---------- */
+  document.querySelectorAll('.tools__col').forEach((col, c) => {
+    col.querySelectorAll('.tech li').forEach((li, r) => li.style.setProperty('--i', c * 2 + r));
   });
+  const entering = [...document.querySelectorAll('.rise, .tools')];
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
         obs.unobserve(entry.target);
+        entering.forEach((el) => { if ((el.matches('.rise') ? el.parentElement : el) === entry.target) el.classList.add('is-in'); });
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => obs.observe(el));
+    }, { rootMargin: '0px 0px -12% 0px' });
+    // a title is moved out of its own box until it rises, so watch the box
+    entering.forEach((el) => obs.observe(el.matches('.rise') ? el.parentElement : el));
   } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+    entering.forEach((el) => el.classList.add('is-in'));
   }
 
   /* ---------- Mark the section you're in on the dock ---------- */
@@ -330,7 +433,13 @@
     const navObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+        links.forEach((a) => {
+          const on = a.getAttribute('href') === '#' + entry.target.id;
+          a.classList.toggle('is-active', on);
+          if (on) { a.setAttribute('aria-current', 'true'); current = a; } else a.removeAttribute('aria-current');
+        });
+        root.classList.toggle('past-hero', entry.target !== hero);
+        moveDock();
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach((s) => navObs.observe(s));

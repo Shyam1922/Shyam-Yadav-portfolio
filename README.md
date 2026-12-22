@@ -1,4 +1,4 @@
-# Shyam Yadav — Portfolio
+# Shyam Yadav - Portfolio
 
 Plain HTML/CSS/JS. No build step.
 
@@ -16,9 +16,9 @@ Then open http://localhost:5500
 | --- | --- |
 | `index.html` | All the content: hero, projects, about, stack, experience, contact |
 | `styles.css` | Colors (top of file, `:root`), layout, animations |
-| `script.js`  | Light/dark toggle, mobile menu, gentle fade-in on scroll, active nav link |
+| `script.js`  | Light/dark toggle, dock, the hero's falling beams, screenshot viewer, résumé pop-up, title reveals |
 | `Shyam-Yadav-Resume.pdf` | Public résumé, phone number removed. Linked from the hero and Experience section |
-| `assets/projects/` | Project screenshots (WebP, ~1100px wide), shown as plain rounded images |
+| `assets/projects/` | Project screenshots (WebP, ~1100px wide), shown as plain rounded images that open full size on the page |
 | `assets/icons/`    | Tech logos for the "My stack" section (devicon / simple-icons SVGs) |
 | `assets/og-image.jpg` | Link-preview card (1200x630) shown when the site is shared on LinkedIn, WhatsApp, X... |
 | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and home-screen icons ("SY" in the accent green) |
@@ -29,7 +29,7 @@ Your photo lives at `assets/me.webp` (800x1000, 4:5). Replace that file to chang
 
 To change a project screenshot, drop a new image in `assets/projects/` and update the `<img>` inside that
 project's `.shot` figure. Tall full-page shots are cropped from the top to fit.
-To add a tool to the stack, copy an `<li>` in the Stack rows (inside `#about`) and put its SVG in `assets/icons/`.
+To add a tool to the stack, copy an `<li>` in one of the Stack columns (inside `#about`) and put its SVG in `assets/icons/`.
 
 Colors live at the top of `styles.css`: `:root` for light, `:root[data-theme="dark"]` for dark.
 Change `--accent` there to recolor the Résumé button, email link and highlights. The font is Montserrat.

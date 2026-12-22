@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shyam Yadav — ML Engineer &amp; Developer</title>
-  <meta name="description" content="Shyam Yadav — B.Tech IT student at MSIT building machine learning systems and full-stack products." />
+  <title>Shyam Yadav - ML Engineer &amp; Developer</title>
+  <meta name="description" content="Shyam Yadav - B.Tech IT student at MSIT building machine learning systems and full-stack products." />
   <meta name="theme-color" content="#f6f5f2" />
   <link rel="canonical" href="https://shyam1922.github.io/Shyam-Yadav-portfolio/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <!-- Link previews (LinkedIn, WhatsApp, X, Slack...) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shyam Yadav — ML Engineer &amp; Developer" />
+  <meta property="og:title" content="Shyam Yadav - ML Engineer &amp; Developer" />
   <meta property="og:description" content="I build machine learning systems and the full-stack products around them. Projects: Neko, AdPilot AI, Pollution Blame Ledger, Ambedkar Digital Heritage Archive." />
   <meta property="og:url" content="https://shyam1922.github.io/Shyam-Yadav-portfolio/" />
   <meta property="og:image" content="https://shyam1922.github.io/Shyam-Yadav-portfolio/assets/og-image.jpg" />
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <script>
     // Apply the saved theme before paint to avoid a flash.
     document.documentElement.classList.replace("no-js", "js");
@@ -35,6 +35,7 @@
 
   <!-- ========== DOCK (floating navigation) ========== -->
   <nav class="dock" id="dock" aria-label="Primary">
+    <span class="dock__here" id="dockHere" aria-hidden="true"></span>
     <a class="dock__item" href="#top" data-link>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg>
       <span class="dock__label">Home</span>
@@ -65,7 +66,7 @@
       <span class="dock__label">LinkedIn</span>
     </a>
     <a class="dock__item dock__ext" href="https://x.com/itshyaam" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 13.6 11.3M10.4 12.7 4 20"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4zM4 20l6.8-6.8M13.2 10.8 20 4"/></svg>
       <span class="dock__label">Twitter / X</span>
     </a>
     <a class="dock__item" href="Shyam-Yadav-Resume.pdf?v=4" target="_blank" rel="noopener" data-resume>
@@ -91,51 +92,49 @@
     <section class="hero-shell" id="top">
       <div class="hero__bg" aria-hidden="true"><div class="beams" id="beams"></div><div class="hero__floor"></div></div>
       <div class="hero wrap">
-      <h1 class="hero__title">
-        <span class="hero__line intro" style="--d:.05s">Hi, I’m <mark class="hl">Shyam</mark> —</span>
-        <span class="hero__line intro" style="--d:.2s">an ML engineer and developer.</span>
-      </h1>
-      <p class="hero__sub intro" style="--d:.45s">I build machine learning systems and the full-stack products around them.</p>
-      <ul class="hero__meta intro" style="--d:.6s">
-        <li>Delhi, India</li>
-        <li>B.Tech IT, MSIT</li>
-        <li>Open to internships</li>
-      </ul>
-      <div class="hero__actions intro" style="--d:.72s">
-        <a class="btn btn--lg" href="#work">View work</a>
-        <a class="btn btn--lg btn--ghost" href="mailto:raoshyam.yadav1922@gmail.com">Email me</a>
-        <span class="hero__social">
-          <a class="link" href="https://github.com/Shyam1922" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="link" href="https://www.linkedin.com/in/shyam1922" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="link" href="https://x.com/itshyaam" target="_blank" rel="noopener">Twitter ↗</a>
-          <a class="link" href="Shyam-Yadav-Resume.pdf?v=4" target="_blank" rel="noopener" data-resume>Résumé ↗</a>
-        </span>
-      </div>
+        <h1 class="hero__title">
+          <span class="hero__line intro" style="--d:.05s">Hi, I’m <mark class="hl">Shyam</mark> -</span>
+          <span class="hero__line intro" style="--d:.2s">an ML engineer and developer.</span>
+        </h1>
+        <p class="hero__sub intro" style="--d:.45s">I build machine learning systems and the full-stack products around them.</p>
+        <ul class="hero__meta intro" style="--d:.6s">
+          <li>Delhi, India</li>
+          <li>B.Tech IT, MSIT</li>
+          <li>Open to internships</li>
+        </ul>
+        <div class="hero__actions intro" style="--d:.72s">
+          <a class="btn" href="#work">View work</a>
+          <a class="btn btn--ghost" href="mailto:raoshyam.yadav1922@gmail.com">Email me</a>
+          <span class="links hero__social">
+            <a class="link" href="https://github.com/Shyam1922" target="_blank" rel="noopener">GitHub<span class="arr"> ↗</span></a>
+            <a class="link" href="https://www.linkedin.com/in/shyam1922" target="_blank" rel="noopener">LinkedIn<span class="arr"> ↗</span></a>
+            <a class="link" href="https://x.com/itshyaam" target="_blank" rel="noopener">Twitter<span class="arr"> ↗</span></a>
+            <a class="link" href="Shyam-Yadav-Resume.pdf?v=4" target="_blank" rel="noopener" data-resume>Résumé<span class="arr"> ↗</span></a>
+          </span>
+        </div>
       </div>
     </section>
 
     <!-- ========== WORK ========== -->
     <section class="section" id="work" aria-label="Selected work">
       <div class="wrap">
-        <div class="section__head">
-          <h2 class="label">Selected work</h2>
-        </div>
+        <h2 class="title work__title"><span class="rise">Selected work</span></h2>
 
         <!-- 00 · Neko -->
-        <article class="project" id="neko">
-          <div class="project__head reveal">
-            <h3 class="project__title">Neko</h3>
+        <article class="project grid" id="neko">
+          <div class="project__head">
+            <h3 class="project__title"><span class="rise">Neko</span></h3>
             <p class="project__lede">
               A chat agent that remembers your past conversations, re-checks them against the live web and tells
               you what changed, without ever inventing a past it can't prove.
             </p>
           </div>
-          <div class="project__media reveal">
+          <div class="project__media">
             <figure class="shot shot--wide">
               <a class="shot__link" href="assets/projects/neko-research.webp" target="_blank" rel="noopener"><img src="assets/projects/neko-research.webp" alt="Neko answering a question with web search, showing the time taken, searches run and sites checked" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
             </figure>
           </div>
-          <div class="project__body reveal">
+          <div class="project__body">
             <ul class="notes">
               <li>Finds the right past chat 96% of the time by mixing keywords with embeddings (56% on keywords alone)</li>
               <li>Every old and new value is an exact quote checked in code: zero invented quotes in the eval set</li>
@@ -144,27 +143,27 @@
             <dl class="facts">
               <div><dt>Type</dt><dd>AI agent, full stack, solo build</dd></div>
               <div><dt>Stack</dt><dd>TypeScript, Node.js, Postgres + pgvector, Gemini, Docker</dd></div>
-              <div><dt>Links</dt><dd><a class="link" href="https://neko-qt6g.onrender.com" target="_blank" rel="noopener">Live demo ↗</a> · <a class="link" href="https://github.com/Shyam1922/Neko" target="_blank" rel="noopener">GitHub ↗</a>
+              <div><dt>Links</dt><dd><a class="link" href="https://neko-qt6g.onrender.com" target="_blank" rel="noopener">Live demo<span class="arr"> ↗</span></a> · <a class="link" href="https://github.com/Shyam1922/Neko" target="_blank" rel="noopener">GitHub<span class="arr"> ↗</span></a>
                 <span class="facts__hint">The demo's first load can take about a minute.</span></dd></div>
             </dl>
           </div>
         </article>
 
         <!-- 01 · AdPilot AI -->
-        <article class="project" id="adpilot">
-          <div class="project__head reveal">
-            <h3 class="project__title">AdPilot AI</h3>
+        <article class="project grid" id="adpilot">
+          <div class="project__head">
+            <h3 class="project__title"><span class="rise">AdPilot AI</span></h3>
             <p class="project__lede">
               An AI marketing workspace for Indian D2C brands. It learns a brand from its website, then generates
               campaign strategies, ad concepts, MP4 video ads and social posts in English, Hinglish and Hindi.
             </p>
           </div>
-          <div class="project__media reveal">
+          <div class="project__media">
             <figure class="shot shot--wide">
               <a class="shot__link" href="assets/projects/adpilot-creatives.webp" target="_blank" rel="noopener"><img src="assets/projects/adpilot-creatives.webp" alt="AdPilot AI creatives screen: an approved demo ad with copy, claim guard, platform copy and a video ad storyboard" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
             </figure>
           </div>
-          <div class="project__body reveal">
+          <div class="project__body">
             <ul class="notes">
               <li>Claim-grounded generation: every marketing claim traces to a sourced product fact, or gets flagged</li>
               <li>Feedback loop ranks creatives with confidence intervals and learns the best posting times</li>
@@ -173,21 +172,21 @@
             <dl class="facts">
               <div><dt>Type</dt><dd>Generative AI, full stack</dd></div>
               <div><dt>Stack</dt><dd>React, TypeScript, FastAPI, Gemini, FFmpeg, SQLite</dd></div>
-              <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/AdPilot-AI" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+              <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/AdPilot-AI" target="_blank" rel="noopener">GitHub<span class="arr"> ↗</span></a></dd></div>
             </dl>
           </div>
         </article>
 
         <!-- 02 · Pollution Blame Ledger -->
-        <article class="project" id="pollution-ledger">
-          <div class="project__head reveal">
-            <h3 class="project__title">Pollution Blame Ledger</h3>
+        <article class="project grid" id="pollution-ledger">
+          <div class="project__head">
+            <h3 class="project__title"><span class="rise">Pollution Blame Ledger</span></h3>
             <p class="project__lede">
               A hierarchical Bayesian model that attributes Delhi's PM2.5 pollution to traffic, crop burning, dust,
               industry and background, with 90% credible intervals and per-source health burden.
             </p>
           </div>
-          <div class="project__media reveal">
+          <div class="project__media">
             <div class="shots">
               <figure class="shot shot--desktop">
                 <a class="shot__link" href="assets/projects/pollution-analysis.webp" target="_blank" rel="noopener"><img src="assets/projects/pollution-analysis.webp" alt="Pollution Blame Ledger analysis view: five pollution sources with share estimates, likely ranges and trust labels" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
@@ -197,7 +196,7 @@
               </figure>
             </div>
           </div>
-          <div class="project__body reveal">
+          <div class="project__body">
             <ul class="notes">
               <li>NUTS sampling in NumPyro over hourly data from 6 CPCB stations, NASA FIRMS fires and meteorology</li>
               <li>Tracer-based features to separate overlapping sources</li>
@@ -206,26 +205,26 @@
             <dl class="facts">
               <div><dt>Type</dt><dd>Bayesian modelling, data science</dd></div>
               <div><dt>Stack</dt><dd>Python, NumPyro, Bayesian inference, Pandas</dd></div>
-              <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/Pollution-blame-ledger" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+              <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/Pollution-blame-ledger" target="_blank" rel="noopener">GitHub<span class="arr"> ↗</span></a></dd></div>
             </dl>
           </div>
         </article>
 
         <!-- 03 · Ambedkar Digital Heritage Archive -->
-        <article class="project" id="ambedkar-archive">
-          <div class="project__head reveal">
-            <h3 class="project__title">Ambedkar Digital Heritage Archive</h3>
+        <article class="project grid" id="ambedkar-archive">
+          <div class="project__head">
+            <h3 class="project__title"><span class="rise">Ambedkar Digital Heritage Archive</span></h3>
             <p class="project__lede">
               A digital archive of Dr. B. R. Ambedkar's writings and speeches, with a page-by-page reader, search,
               an interactive timeline and an admin portal.
             </p>
           </div>
-          <div class="project__media reveal">
+          <div class="project__media">
             <figure class="shot shot--wide">
               <a class="shot__link" href="assets/projects/ambedkar-reader.webp" target="_blank" rel="noopener"><img src="assets/projects/ambedkar-reader.webp" alt="Ambedkar Digital Heritage Archive reader: a scanned page of Annihilation of Caste beside its verified transcription" loading="lazy" /><span class="shot__hint" aria-hidden="true">Full size ↗</span></a>
             </figure>
           </div>
-          <div class="project__body reveal">
+          <div class="project__body">
             <ul class="notes">
               <li>PDF ingestion pipeline with Tesseract OCR fallback for scanned pages</li>
               <li>Cited question answering that returns grounded excerpts with document and page references</li>
@@ -234,7 +233,7 @@
             <dl class="facts">
               <div><dt>Type</dt><dd>Smart India Hackathon, full stack</dd></div>
               <div><dt>Stack</dt><dd>FastAPI, React, Tesseract OCR, JWT</dd></div>
-              <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/ambedkar-digital-heritage" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+              <div><dt>Code</dt><dd><a class="link" href="https://github.com/Shyam1922/ambedkar-digital-heritage" target="_blank" rel="noopener">GitHub<span class="arr"> ↗</span></a></dd></div>
             </dl>
           </div>
         </article>
@@ -243,29 +242,27 @@
 
     <!-- ========== ABOUT ========== -->
     <section class="section" id="about">
-      <div class="wrap split">
-        <h2 class="label">About</h2>
-        <div class="about reveal">
-          <div class="about__text">
-            <p>
-              I'm a B.Tech Information Technology student at Maharaja Surajmal Institute of Technology, Delhi.
-              I like problems where machine learning meets real software: models that have to be honest about
-              their uncertainty, and products that have to work for real users.
-            </p>
-            <p>
-              I was a Track Winner at HackCBS 8.0, I'm in the Design Department of the Microsoft Student Chapter,
-              and I'm open to internships and collaborations.
-            </p>
-          </div>
-          <img class="about__photo" src="assets/me.webp" alt="Shyam Yadav" width="800" height="1000" loading="lazy" />
+      <div class="wrap grid split">
+        <h2 class="title"><span class="rise">About</span></h2>
+        <img class="about__photo" src="assets/me.webp" alt="Shyam Yadav" width="800" height="1000" loading="lazy" />
+        <div class="about__text">
+          <p>
+            I'm a B.Tech Information Technology student at Maharaja Surajmal Institute of Technology, Delhi.
+            I like problems where machine learning meets real software: models that have to be honest about
+            their uncertainty, and products that have to work for real users.
+          </p>
+          <p>
+            I was a Track Winner at HackCBS 8.0, I'm in the Design Department of the Microsoft Student Chapter,
+            and I'm open to internships and collaborations.
+          </p>
         </div>
       </div>
 
       <!-- To add a tool: copy an <li>, drop its SVG in assets/icons/. No logo? use <span class="tech__glyph" style="--c:#hex">AB</span> -->
-      <div class="wrap split stack">
-        <h2 class="label">Stack</h2>
-        <div class="rows reveal">
-          <div class="row">
+      <div class="wrap grid split stack">
+        <h2 class="title"><span class="rise">Stack</span></h2>
+        <div class="tools">
+          <div class="tools__col">
             <h3>Languages</h3>
             <ul class="tech">
               <li><img src="assets/icons/python.svg" alt="" />Python</li>
@@ -274,7 +271,7 @@
               <li><img src="assets/icons/javascript.svg" alt="" />JavaScript</li>
             </ul>
           </div>
-          <div class="row">
+          <div class="tools__col">
             <h3>ML / AI</h3>
             <ul class="tech">
               <li><img src="assets/icons/pytorch.svg" alt="" />PyTorch</li>
@@ -285,7 +282,7 @@
               <li><img src="assets/icons/pandas.svg" alt="" />Pandas</li>
             </ul>
           </div>
-          <div class="row">
+          <div class="tools__col">
             <h3>Frameworks</h3>
             <ul class="tech">
               <li><img src="assets/icons/fastapi.svg" alt="" />FastAPI</li>
@@ -294,7 +291,7 @@
               <li><img src="assets/icons/tailwind.svg" alt="" />Tailwind CSS</li>
             </ul>
           </div>
-          <div class="row">
+          <div class="tools__col">
             <h3>Tools</h3>
             <ul class="tech">
               <li><img src="assets/icons/git.svg" alt="" />Git</li>
@@ -309,55 +306,55 @@
 
     <!-- ========== EXPERIENCE ========== -->
     <section class="section" id="experience">
-      <div class="wrap split">
-        <h2 class="label">Experience</h2>
-        <div class="reveal">
+      <div class="wrap grid split">
+        <h2 class="title"><span class="rise">Experience</span></h2>
+        <div>
           <ol class="exp">
             <li>
-              <span class="exp__date">Jun — Jul 2026</span>
+              <span class="exp__date">Jun - Jul 2026</span>
               <div>
-                <h3>Machine Learning Developer Intern <span>· Advantal Technologies</span></h3>
+                <h3>Machine Learning Developer Intern <span><i>· </i>Advantal Technologies</span></h3>
                 <p>Built a system that reads Indian number plates from photos and video, from training the model
                   to shipping the web app.</p>
                 <ul class="notes">
                   <li>Trained a plate detector on 1,000+ labelled images and made the text reading more reliable</li>
                   <li>Tracked plates across video frames and helped deploy it with the team</li>
                 </ul>
-                <a class="link" href="https://github.com/Shyam1922/Automatic-Number-Plate-Recognition-System" target="_blank" rel="noopener">ANPR system on GitHub ↗</a>
+                <a class="link" href="https://github.com/Shyam1922/Automatic-Number-Plate-Recognition-System" target="_blank" rel="noopener">ANPR system on GitHub<span class="arr"> ↗</span></a>
               </div>
             </li>
             <li>
-              <span class="exp__date">2024 — 2028</span>
+              <span class="exp__date">2024 - 2028</span>
               <div>
-                <h3>B.Tech, Information Technology <span>· Maharaja Surajmal Institute of Technology</span></h3>
+                <h3>B.Tech, Information Technology <span><i>· </i>Maharaja Surajmal Institute of Technology</span></h3>
                 <p>CGPA 8.65/10. Coursework: DBMS, OOP, Probability &amp; Statistics.</p>
               </div>
             </li>
           </ol>
-          <p class="exp__resume"><a class="link" href="Shyam-Yadav-Resume.pdf?v=4" download>Download résumé (PDF) ↓</a></p>
+          <p class="exp__resume"><a class="link" href="Shyam-Yadav-Resume.pdf?v=4" download>Download résumé (PDF)<span class="arr"> ↓</span></a></p>
         </div>
       </div>
     </section>
 
     <!-- ========== CONTACT ========== -->
     <section class="section" id="contact">
-      <div class="wrap split">
-        <h2 class="label">Contact</h2>
-        <div class="contact reveal">
-          <p class="contact__lead">Have a project, an internship or just an idea? I'd love to hear about it.</p>
+      <div class="wrap grid split">
+        <h2 class="title"><span class="rise">Contact</span></h2>
+        <div class="contact">
+          <p class="contact__lead"><span class="rise">Have a project, an internship or just an idea? I'd love to hear about it.</span></p>
           <p><a class="contact__mail" href="mailto:raoshyam.yadav1922@gmail.com">raoshyam.yadav1922@gmail.com</a></p>
-          <p class="hero__links">
-            <a class="link" href="https://github.com/Shyam1922" target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="link" href="https://www.linkedin.com/in/shyam1922" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="link" href="https://x.com/itshyaam" target="_blank" rel="noopener">Twitter ↗</a>
+          <p class="links">
+            <a class="link" href="https://github.com/Shyam1922" target="_blank" rel="noopener">GitHub<span class="arr"> ↗</span></a>
+            <a class="link" href="https://www.linkedin.com/in/shyam1922" target="_blank" rel="noopener">LinkedIn<span class="arr"> ↗</span></a>
+            <a class="link" href="https://x.com/itshyaam" target="_blank" rel="noopener">Twitter<span class="arr"> ↗</span></a>
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__row">
+  <footer class="wrap footer">
+    <div class="footer__row">
       <p>Delhi, India</p>
       <p>© <span id="year"></span> Shyam Yadav</p>
     </div>
@@ -368,8 +365,8 @@
       <header class="cv__bar">
         <h2 class="cv__title" id="cvTitle">Résumé</h2>
         <div class="cv__actions">
-          <a class="btn btn--ghost cv__btn" href="Shyam-Yadav-Resume.pdf?v=4" target="_blank" rel="noopener">Open ↗</a>
-          <a class="btn cv__btn" href="Shyam-Yadav-Resume.pdf?v=4" download="Shyam-Yadav-Resume.pdf">Download ↓</a>
+          <a class="btn btn--ghost cv__btn" href="Shyam-Yadav-Resume.pdf?v=4" target="_blank" rel="noopener">Open<span class="arr"> ↗</span></a>
+          <a class="btn cv__btn" href="Shyam-Yadav-Resume.pdf?v=4" download="Shyam-Yadav-Resume.pdf">Download<span class="arr"> ↓</span></a>
           <button class="cv__close" id="cvClose" type="button" aria-label="Close résumé" autofocus>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
@@ -379,6 +376,13 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=13"></script>
+  <dialog class="viewer" id="viewer" aria-label="Screenshot">
+    <div class="viewer__scroll" id="viewerScroll"></div>
+    <button class="viewer__close" id="viewerClose" type="button" aria-label="Close screenshot" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+
+  <script src="script.js?v=15"></script>
 </body>
 </html>
